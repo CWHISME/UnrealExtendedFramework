@@ -4,8 +4,8 @@
 
 #include "CoreMinimal.h"
 #include "Components/SceneComponent.h"
+#include "FXSystemComponent.h"
 #include "GameFramework/Actor.h"
-#include "Particles/ParticleSystemComponent.h"
 #include "Systems/Pool/EFPoolableInterface.h"
 #include "EFPoolTestTypes.generated.h"
 
@@ -30,7 +30,14 @@ public:
 	int32 Releases = 0;
 };
 
-/** An actor with an auto-activating effect (a Cascade component: Engine's own, no asset), for the park tests. Not for use in games. */
+/** A bare engine FX component for the park tests: no asset, no Niagara dependency. Not for use in games. */
+UCLASS(NotBlueprintable, NotPlaceable, HideDropdown)
+class UEFPoolTestFxComponent : public UFXSystemComponent
+{
+	GENERATED_BODY()
+};
+
+/** An actor with an auto-activating effect (UEFPoolTestFxComponent), for the park tests. Not for use in games. */
 UCLASS(NotBlueprintable, NotPlaceable, HideDropdown)
 class AEFPoolTestEffectActor : public AActor
 {
@@ -39,11 +46,11 @@ class AEFPoolTestEffectActor : public AActor
 public:
 	AEFPoolTestEffectActor()
 	{
-		Effect = CreateDefaultSubobject<UParticleSystemComponent>(TEXT("Effect"));
+		Effect = CreateDefaultSubobject<UEFPoolTestFxComponent>(TEXT("Effect"));
 		Effect->bAutoActivate = true;
 		RootComponent = Effect;
 	}
 
 	UPROPERTY()
-	TObjectPtr<UParticleSystemComponent> Effect;
+	TObjectPtr<UEFPoolTestFxComponent> Effect;
 };

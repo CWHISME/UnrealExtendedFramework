@@ -103,7 +103,7 @@ bool FEFObjectPoolParkedEffectTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	UParticleSystemComponent* Effect = Shot->Effect;
+	UEFPoolTestFxComponent* Effect = Shot->Effect;
 
 	// Parked, nothing may start the effect: not its own tick (a Niagara system still compiling starts that way), nor an
 	// editor's recompile or a re-register (they start an auto-activating effect).

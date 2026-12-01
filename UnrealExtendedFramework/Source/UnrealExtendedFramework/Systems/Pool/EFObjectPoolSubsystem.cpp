@@ -10,7 +10,7 @@
 #include "GameFramework/MovementComponent.h"
 #include "GameFramework/Pawn.h"
 #include "HAL/IConsoleManager.h"
-#include "Particles/ParticleSystemComponent.h"
+#include "FXSystemComponent.h"
 #include "Subsystems/EFSubsystems.h"
 #include "Systems/Pool/EFObjectPoolSettings.h"
 #include "Systems/Pool/EFPoolableInterface.h"
@@ -495,12 +495,9 @@ void UEFObjectPoolSubsystem::ParkComponent(UActorComponent& Component)
 		}
 		return;
 	}
-	// Niagara's is cheap when nothing runs, and it also takes a scalability-culled effect out of the manager that would
-	// wake it. Cascade's completes, and announces it, even when nothing ran.
-	if (Effect->IsActive() || !Effect->IsA<UParticleSystemComponent>())
-	{
-		Effect->DeactivateImmediate();
-	}
+	// DeactivateImmediate is cheap when nothing runs, and it also takes a scalability-culled effect out of the manager
+	// that would wake it. (Cascade's "completes even when nothing ran" quirk left with Cascade in UE 5.5.)
+	Effect->DeactivateImmediate();
 	Effect->SetComponentTickEnabled(false);
 	Effect->bAutoActivate = false;
 }
@@ -512,10 +509,10 @@ bool UEFObjectPoolSubsystem::IsComponentRunning(const UActorComponent& Component
 		return true;
 	}
 	// A Niagara effect asked to start before its system was ready is not active yet; its tick, off while it is inactive
-	// otherwise, starts it once the system is. Cascade ticks while inactive.
+	// otherwise, starts it once the system is.
 	// ponytail: reads Niagara's waiting from its tick, as UEF has no Niagara dependency; an engine that ticked inactive
 	// Niagara components would count them running (add the dependency and ask the component then).
-	return Component.IsA<UFXSystemComponent>() && !Component.IsA<UParticleSystemComponent>() && Component.IsComponentTickEnabled();
+	return Component.IsA<UFXSystemComponent>() && Component.IsComponentTickEnabled();
 }
 
 void UEFObjectPoolSubsystem::NotifyAcquired(AActor* Actor)
