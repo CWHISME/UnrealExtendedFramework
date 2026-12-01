@@ -549,17 +549,17 @@ namespace ExtendedAtlassianModelUtils
 		if (Age.GetTotalHours() < 1.0)
 		{
 			return FString::Printf(
-				TEXT("%dm"),
-				FMath::Max(1, FMath::FloorToInt(Age.GetTotalMinutes())));
+				TEXT("%lldm"),
+				(int64)FMath::Max<int64>(1, (int64)FMath::FloorToInt(Age.GetTotalMinutes())));
 		}
 		if (Age.GetTotalDays() < 1.0)
 		{
 			return FString::Printf(
-				TEXT("%dh"),
-				FMath::Max(1, FMath::FloorToInt(Age.GetTotalHours())));
+				TEXT("%lldh"),
+				(int64)FMath::Max<int64>(1, (int64)FMath::FloorToInt(Age.GetTotalHours())));
 		}
 		return FString::Printf(
-			TEXT("%dd"),
-			FMath::Max(1, FMath::FloorToInt(Age.GetTotalDays())));
+			TEXT("%lldd"),
+			(int64)FMath::Max<int64>(1, (int64)FMath::FloorToInt(Age.GetTotalDays())));
 	}
 }
